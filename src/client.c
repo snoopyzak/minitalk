@@ -1,7 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   client.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zaakrab <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/09 15:42:18 by zaakrab           #+#    #+#             */
+/*   Updated: 2025/02/09 15:42:19 by zaakrab          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minitalk.h"
 
-//ordem dos argumentos:
-//./minitalk <PID> <mensagem>
 void	args_check(int argc, char **argv)
 {
 	int	i;
@@ -13,7 +23,7 @@ void	args_check(int argc, char **argv)
 		exit(EXIT_FAILURE);
 	}
 	while (argv[1][++i])
-	{	//pid nao pode possuir caracteres que nao sao numeros
+	{
 		if (!ft_strchr("0123456789", argv[1][i]))
 		{
 			ft_printf("Incorrect PID!");
@@ -27,7 +37,6 @@ void	args_check(int argc, char **argv)
 	}
 }
 
-//envio a mensagem bit a bit 
 void	send_msg(int sv_pid, char *msg)
 {
 	unsigned char	c;
@@ -36,15 +45,15 @@ void	send_msg(int sv_pid, char *msg)
 	while (*msg)
 	{
 		c = *msg;
-		nbr_bits = 8; //cada byte tem 8 bits
+		nbr_bits = 8;
 		while (nbr_bits--)
 		{
-			if (c & 0b10000000) //compara o bit atual a 1
-				kill(sv_pid, SIGUSR1); //envio 1
+			if (c & 0b10000000)
+				kill(sv_pid, SIGUSR1);
 			else
-				kill(sv_pid, SIGUSR2); //envio 0
-			usleep(50); //suspende a execucao por 50 microsegundos para que o o server possa receber e tratar a mensagen
-			c <<= 1; //anda um bit pra esquerda 
+				kill(sv_pid, SIGUSR2);
+			usleep(50);
+			c <<= 1;
 		}
 		msg++;
 	}
@@ -56,7 +65,6 @@ void	sig_handler(int signum)
 		ft_printf("Signal coming out!\n");
 }
 
-//crio um novo sinal, indico a flag e a funcao handler e configuro os sinais SIGUSR1 e SIGUSR2
 void	config_signals(void)
 {
 	struct sigaction	new_sig;
@@ -72,8 +80,8 @@ void	config_signals(void)
 int	main(int argc, char **argv)
 {
 	ft_printf("CLIENT PID = %d\n\n", getpid());
-	args_check(argc, argv); //funcao que checka se os argumentos foram passados na forma correta
-	config_signals(); //settar os sinais
+	args_check(argc, argv);
+	config_signals();
 	send_msg(ft_atoi(argv[1]), argv[2]);
 	return (EXIT_SUCCESS);
 }
