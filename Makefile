@@ -43,6 +43,6 @@ clean:
 
 fclean: clean
 	@make -sC lib/libft fclean
-	@make -sC lib/ft_printf clean
+	@make -sC lib/ft_printf fclean
 
 re: fclean all
