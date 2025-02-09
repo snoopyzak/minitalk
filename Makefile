@@ -11,7 +11,7 @@ RM = rm -rf
 
 # rules
 
-all: $(CLIENT_NAME) $(SERVER_NAME)
+all: mklibs $(CLIENT_NAME) $(SERVER_NAME)
 
 mklibs:
 	@make -sC lib/libft

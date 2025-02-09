@@ -12,7 +12,7 @@
 
 #include "minitalk.h"
 
-void	args_check(int argc, char **argv)
+void	check_args(int argc, char **argv)
 {
 	int	i;
 
@@ -26,7 +26,7 @@ void	args_check(int argc, char **argv)
 	{
 		if (!ft_strchr("0123456789", argv[1][i]))
 		{
-			ft_printf("Incorrect PID!");
+			ft_printf("Invalid pid!");
 			exit(EXIT_FAILURE);
 		}
 	}
@@ -37,7 +37,7 @@ void	args_check(int argc, char **argv)
 	}
 }
 
-void	send_msg(int sv_pid, char *msg)
+void	send_msg(int server_pid, char *msg)
 {
 	unsigned char	c;
 	int				nbr_bits;
@@ -49,9 +49,9 @@ void	send_msg(int sv_pid, char *msg)
 		while (nbr_bits--)
 		{
 			if (c & 0b10000000)
-				kill(sv_pid, SIGUSR1);
+				kill(server_pid, SIGUSR1);
 			else
-				kill(sv_pid, SIGUSR2);
+				kill(server_pid, SIGUSR2);
 			usleep(50);
 			c <<= 1;
 		}
@@ -62,7 +62,7 @@ void	send_msg(int sv_pid, char *msg)
 void	sig_handler(int signum)
 {
 	if (signum == SIGUSR1)
-		ft_printf("Signal coming out!\n");
+		ft_printf("Sending signal\n");
 }
 
 void	config_signals(void)
@@ -80,7 +80,7 @@ void	config_signals(void)
 int	main(int argc, char **argv)
 {
 	ft_printf("CLIENT PID = %d\n\n", getpid());
-	args_check(argc, argv);
+	check_args(argc, argv);
 	config_signals();
 	send_msg(ft_atoi(argv[1]), argv[2]);
 	return (EXIT_SUCCESS);
