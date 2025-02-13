@@ -59,29 +59,10 @@ void	send_msg(int server_pid, char *msg)
 	}
 }
 
-void	sig_handler(int signum)
-{
-	if (signum == SIGUSR1)
-		ft_printf("Sending signal\n");
-}
-
-void	config_signals(void)
-{
-	struct sigaction	new_sig;
-
-	new_sig.sa_handler = &sig_handler;
-	new_sig.sa_flags = SA_SIGINFO;
-	if (sigaction(SIGUSR1, &new_sig, NULL) == -1)
-		ft_printf("Failed to change SIGUSR1's behavior");
-	if (sigaction(SIGUSR2, &new_sig, NULL) == -1)
-		ft_printf("Failed to change SIGUSR2's behavior");
-}
-
 int	main(int argc, char **argv)
 {
 	ft_printf("CLIENT PID = %d\n\n", getpid());
 	check_args(argc, argv);
-	config_signals();
 	send_msg(ft_atoi(argv[1]), argv[2]);
 	return (EXIT_SUCCESS);
 }
