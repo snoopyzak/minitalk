@@ -1,0 +1,13 @@
+# build artifacts
+*.o
+*.a
+*.d
+a.out
+*.dSYM/
+client
+server
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
